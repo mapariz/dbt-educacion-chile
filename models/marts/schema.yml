@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_rendimiento
+    description: "Tabla de hechos con datos individuales de cada estudiante enriquecidos con indicadores de su carrera y sede."
+    columns:
+      - name: id
+        description: "Identificador único del estudiante."
+        tests:
+          - unique
+          - not_null
+      - name: estado
+        description: "Aprobado o reprobado según nota final."
+        tests:
+          - accepted_values:
+              values: ['aprobado', 'reprobado']
+      - name: pct_aprobacion
+        description: "Porcentaje de aprobación de la carrera y sede del estudiante."
+        tests:
+          - not_null

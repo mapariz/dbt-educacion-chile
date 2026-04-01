@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_rendimiento_por_carrera
+    description: "Agregación de rendimiento académico por carrera y sede."
+    columns:
+      - name: carrera
+        description: "Nombre de la carrera."
+        tests:
+          - not_null
+      - name: sede
+        description: "Sede donde se dicta la carrera."
+        tests:
+          - not_null
+      - name: total_estudiantes
+        description: "Total de estudiantes en esa carrera y sede."
+        tests:
+          - not_null
+      - name: nota_promedio
+        description: "Promedio de nota final del grupo."
+        tests:
+          - not_null

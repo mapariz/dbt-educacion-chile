@@ -1,0 +1,13 @@
+
+    
+    
+    
+    create table "dev"."main"."estudiantes" ("id" integer,"nombre" text,"carrera" text,"sede" text,"nota_final" float8,"anno" integer)
+  ;
+    -- dbt seed --
+    
+          COPY "dev"."main"."estudiantes" FROM 'C:\Users\mapar\Desktop\dbt-educacion-chile\dbt_educacion\seeds\estudiantes.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

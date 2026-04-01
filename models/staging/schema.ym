@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_estudiantes
+    description: "Datos limpios de estudiantes con estado de aprobación calculado."
+    columns:
+      - name: id
+        description: "Identificador único del estudiante."
+        tests:
+          - unique
+          - not_null
+      - name: nombre
+        description: "Nombre completo del estudiante."
+        tests:
+          - not_null
+      - name: nota_final
+        description: "Nota final del estudiante entre 1.0 y 7.0."
+        tests:
+          - not_null
+      - name: estado
+        description: "Resultado académico: aprobado si nota >= 4.0, reprobado si es menor."
+        tests:
+          - accepted_values:
+              values: ['aprobado', 'reprobado']
